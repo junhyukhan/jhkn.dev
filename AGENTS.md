@@ -62,10 +62,6 @@ Notes are **committed to git** under `src/content/notes/`. Authoring flow: edit 
 
 The Cloudflare build is **stateless**: it builds from the committed notes and fetches nothing at build time (no R2, no iCloud access in the cloud). Content must therefore be committed before pushing.
 
-### Graph Visualization
-
-`/graph` page (`src/pages/graph.astro`) renders an interactive force-directed graph of notes and their wiki-link connections using D3. Graph data is built by `src/utils/graph.ts`.
-
 ### Prev/Next Navigation
 
 `src/components/PrevNext.astro` provides filter-aware sequential navigation on note pages. Respects active query parameters (search, tags, sort) to maintain context when browsing.

@@ -13,7 +13,8 @@ and pushes, and **every push to `main` deploys** through Cloudflare Workers Buil
 dashboard (settled 2026-12-07, see [`decisions/cloudflare-deployment.md`](decisions/cloudflare-deployment.md)).
 
 Recent site work: an RSS feed of writing only, page descriptions with canonical URLs and Open Graph,
-a home page that leads with recent writing, and a monochrome `/graph` that matches the rest of the site.
+and a home page that leads with recent writing. The `/graph` page was removed on 2026-12-07 because it
+isn't needed right now; its last version (restyled to match the site) is commit `4e07b95`.
 
 The Vite 8 / Cloudflare-plugin upgrade is still **deferred**: this repo has no Astro adapter, so it
 never touches the Vite/Workers seam (same record).

@@ -7,15 +7,19 @@
 <!-- What's true right now, and what to pick up next. This is *state*: rewrite it in place,
      don't append history (history lives in decisions/). -->
 
-**Dormant, and deliberately so as of 2026-09-21.** Last code change was `1b7aa3b` (2026-07-16);
-commits since are docs only. The Vite 8 / Cloudflare-plugin upgrade is **deferred** — this repo has
-no Astro adapter, so it has no contact with the Vite/Workers seam and an upgrade would generate
-almost nothing worth filing upstream. See
-[`decisions/cloudflare-deployment.md`](decisions/cloudflare-deployment.md).
+**Active again since 2026-11-26, in small pieces.** Notes publish on their own: a workstation job
+(`ops/publish.sh`, `blog-publish.timer`) syncs `publish: true` notes from the vault nightly, commits
+and pushes, and **every push to `main` deploys** through Cloudflare Workers Builds, configured in the
+dashboard (settled 2026-12-07, see [`decisions/cloudflare-deployment.md`](decisions/cloudflare-deployment.md)).
 
-**Next up:** add oxlint (approved, independent of the upgrade), and settle what actually deploys this
-site — `AGENTS.md` and `README.md` disagree, and there is no deploy job in CI. Both in
-[`backlog.md`](backlog.md).
+Recent site work: an RSS feed of writing only, page descriptions with canonical URLs and Open Graph,
+a home page that leads with recent writing, and a monochrome `/graph` that matches the rest of the site.
+
+The Vite 8 / Cloudflare-plugin upgrade is still **deferred**: this repo has no Astro adapter, so it
+never touches the Vite/Workers seam (same record).
+
+**Next up:** add oxlint (approved, independent of the upgrade; `npm run build` is still the only
+check). Then, if wanted, rebuild the wiki-link side panel. Both in [`backlog.md`](backlog.md).
 
 ## Index
 
@@ -24,7 +28,8 @@ site — `AGENTS.md` and `README.md` disagree, and there is no deploy job in CI.
   things are the way they are.
   - [`decisions/cloudflare-deployment.md`](decisions/cloudflare-deployment.md) — no Astro adapter,
     so `@cloudflare/vite-plugin` is absent and the Vite/Workers seam is unreachable from here;
-    Vite 8 upgrade deferred 2026-09-21.
+    Vite 8 upgrade deferred 2026-09-21. Pushes to `main` deploy via dashboard-side Workers Builds
+    (settled 2026-12-07).
   - [`decisions/content-pipeline.md`](decisions/content-pipeline.md) — notes are committed to git,
     not fetched from R2 at build time; the build fetches nothing.
 - **[`backlog.md`](backlog.md)** — deferred, non-blocking work. State, rewritten in place.

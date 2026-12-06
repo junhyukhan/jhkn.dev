@@ -35,10 +35,3 @@ belongs in `decisions/`.
   worth doing on its own: `npm run build` is currently the repo's entire verification gate, which is
   why the orchestrator caps this repo at `chore` autonomy. A real linter is what would make a large
   dependency upgrade safe to dispatch. Record: [`decisions/cloudflare-deployment.md`](decisions/cloudflare-deployment.md).
-
-- [ ] **Settle what actually deploys this site.** `AGENTS.md` claims push-to-deploy on `main`;
-  `README.md:33-35` documents only manual `npm run deploy`; there is no deploy job in
-  `.github/workflows/` and never has been. If push-to-deploy is real it is Cloudflare Workers Builds,
-  configured dashboard-side. Needs `wrangler login` first — the stored OAuth token is expired or
-  revoked (`invalid_grant`). Whichever answer comes back, one of those two files is stale and should
-  be fixed. Record: [`decisions/cloudflare-deployment.md`](decisions/cloudflare-deployment.md).

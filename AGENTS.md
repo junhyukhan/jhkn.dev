@@ -16,7 +16,7 @@ anything else waits for Han.
 
 ## Project Overview
 
-Personal blog/digital garden built with Astro, deployed to Cloudflare Workers (push-to-deploy: commits to `main` trigger a stateless cloud build). Notes are authored in a local iCloud Obsidian vault, synced into the repo and committed; the site supports wiki-style internal linking between notes.
+Personal blog/digital garden built with Astro, deployed to Cloudflare Workers (push-to-deploy: commits to `main` trigger a stateless Cloudflare Workers Builds run, configured in the Cloudflare dashboard, not in `.github/workflows/`). Notes are authored in a local iCloud Obsidian vault, synced into the repo and committed; the site supports wiki-style internal linking between notes.
 
 ## Docs
 

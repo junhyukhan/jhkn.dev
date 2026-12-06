@@ -113,7 +113,15 @@ Four were put to Han. The three he did not take, with why they lost:
 None of these is dead. The decision defers the choice rather than closing it, and the reopened
 question — this repo versus a purpose-built Workers project — may retire all three.
 
-### Open and explicitly unverified — what actually triggers a deploy
+### What actually triggers a deploy — settled 2026-12-07
+
+**Resolved: Cloudflare Workers Builds, connected in the Cloudflare dashboard, deploys on every push to
+`main`.** Han confirmed it on 2026-12-07. That was the remaining possibility below, and it is why no
+file in this repo shows it. `AGENTS.md` was right; `README.md` now documents the same path, with
+`npm run deploy` kept as the manual fallback. The nightly `blog-publish` job (`ops/publish.sh`)
+depends on this: it only pushes, and the push is what goes live.
+
+The investigation as it stood before the answer, kept for the record:
 
 **Do not read this repo's own claim as settled.** `AGENTS.md` says "push-to-deploy: commits to `main`
 trigger a stateless cloud build". `README.md:33-35` documents only manual `npm run deploy`. One of

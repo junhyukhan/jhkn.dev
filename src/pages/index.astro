@@ -5,8 +5,9 @@ import NoteList from "../components/NoteList.astro";
 import FeaturedCards from "../components/FeaturedCards.astro";
 import QuoteOfDay from "../components/QuoteOfDay.astro";
 import { getFeaturedNotes } from "../utils/noteGrouping";
+import { SITE_NAME, TAGLINE } from "../site";
 
-const pageTitle = "JHKN.DEV";
+const pageTitle = SITE_NAME;
 const allNotes = await getCollection("notes");
 
 const featuredNotes = getFeaturedNotes(allNotes);
@@ -23,7 +24,7 @@ const heading = "text-xs font-semibold uppercase tracking-widest text-gray-400";
     <section class="mb-14">
         <h1 class="text-3xl font-bold mb-3 tracking-tight">Hello.</h1>
         <p class="text-gray-500 leading-relaxed">
-            Where I document what I learn and build.
+            {TAGLINE}
         </p>
     </section>
 

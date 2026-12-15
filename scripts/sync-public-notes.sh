@@ -7,7 +7,8 @@
 # committed files (no build-time fetch).
 #
 # A note is published when its frontmatter has `publish: true`. Every folder
-# of the vault is scanned except hidden ones, `archive/` and `templates/`, and
+# of the vault is scanned except hidden ones, `archive/`, `templates/` and
+# `captures/inbox/` (raw submissions from capture tools, never notes), and
 # the folder a note sits in never decides its URL beyond this mapping:
 #   a note under any folder named `leetcode`  -> notes/leetcode/<file>
 #   a note under any folder named `quotes`    -> notes/quotes/<file>
@@ -64,7 +65,8 @@ is_published() {
 LIST="$(mktemp)"
 trap 'rm -rf "$STAGE" "$LIST"' EXIT
 find "$VAULT_PATH" \
-    \( -name '.*' -o -path "$VAULT_PATH/archive" -o -path "$VAULT_PATH/templates" \) -prune \
+    \( -name '.*' -o -path "$VAULT_PATH/archive" -o -path "$VAULT_PATH/templates" \
+       -o -path "$VAULT_PATH/captures/inbox" \) -prune \
     -o -type f -name '*.md' -print0 > "$LIST"
 
 count=0

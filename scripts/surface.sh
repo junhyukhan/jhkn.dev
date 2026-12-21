@@ -7,13 +7,16 @@ ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 out="${VERIFY_EVIDENCE:-$(mktemp -d)}/jhkn.dev"
 mkdir -p "$out"
-srv=
-trap '[[ -n $srv ]] && kill "$srv" 2>/dev/null; true' EXIT
+cleanup() {
+  kill "$srv" 2>/dev/null || true
+  wait "$srv" || true
+}
 
 npm run build
 port="$(python3 -c 'import socket; s = socket.socket(); s.bind(("127.0.0.1", 0)); print(s.getsockname()[1])')"
-npx astro preview --host 127.0.0.1 --port "$port" > "$out/preview.log" 2>&1 &
+node_modules/.bin/astro preview --host 127.0.0.1 --port "$port" > "$out/preview.log" 2>&1 &
 srv=$!
+trap cleanup EXIT
 for _ in $(seq 100); do
   curl -fsS -o /dev/null "http://127.0.0.1:$port/" 2>/dev/null && break
   sleep 0.2

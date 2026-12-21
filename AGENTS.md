@@ -1,9 +1,8 @@
 ---
 workspace:
   readfirst: docs/README.md
-  # build only — no lint/typecheck/test wired. The weak verifier is what caps
-  # this repo at chore; promote only once something here can actually fail.
-  verify: npm run build
+  # Checks cover the build and preview shutdown.
+  verify: npm run build && python3 -B scripts/test_surface.py
   setup: npm ci --no-audit --no-fund
   surface: bash scripts/surface.sh
   live: curl -fsS https://jhkn.dev/ | grep -i '<title>' >/dev/null

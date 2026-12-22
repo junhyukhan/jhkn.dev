@@ -24,8 +24,7 @@ Personal blog/digital garden built with Astro, deployed to Cloudflare Workers (p
 
 Project state and decisions live in `docs/` — start at **`docs/README.md`** (status + index).
 Design decisions live in `docs/decisions/` (one file per topic; copy `docs/decisions/TEMPLATE.md`):
-the decision and its reason, quoting Han only where the wording carries intent. This is the workspace-wide shape — see
-`../docs/repo-docs-standardization.md`.
+the decision and its reason, quoting Han only where the wording carries intent.
 
 ## Commands
 
